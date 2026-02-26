@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BmiApp.MainPage"
+             Title="BMI Calculator"
+             BackgroundColor="{StaticResource Background}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <!-- Header -->
+            <Label Text="BMI Calculator"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextPrimary}"
+                   HorizontalOptions="Center"
+                   Margin="0,16,0,8" />
+
+            <!-- Unit Toggle -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
+                <Label Text="Metric" VerticalOptions="Center"
+                       TextColor="{StaticResource TextPrimary}" />
+                <Switch x:Name="UnitSwitch"
+                        Toggled="OnUnitToggled"
+                        OnColor="{StaticResource Primary}" />
+                <Label Text="Imperial" VerticalOptions="Center"
+                       TextColor="{StaticResource TextPrimary}" />
+            </HorizontalStackLayout>
+
+            <!-- Input Card -->
+            <Border BackgroundColor="{StaticResource CardBackground}"
+                    StrokeShape="RoundRectangle 16"
+                    Stroke="Transparent"
+                    Padding="20">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label x:Name="HeightLabel" Text="Height (cm)"
+                           TextColor="{StaticResource TextSecondary}"
+                           FontSize="14" />
+                    <Entry x:Name="HeightEntry"
+                           Placeholder="e.g. 175"
+                           Keyboard="Numeric" />
+
+                    <Label x:Name="WeightLabel" Text="Weight (kg)"
+                           TextColor="{StaticResource TextSecondary}"
+                           FontSize="14" />
+                    <Entry x:Name="WeightEntry"
+                           Placeholder="e.g. 70"
+                           Keyboard="Numeric" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Calculate Button -->
+            <Button Text="Calculate BMI"
+                    Clicked="OnCalculateClicked" />
+
+            <!-- Result Card -->
+            <Border x:Name="ResultCard"
+                    BackgroundColor="{StaticResource CardBackground}"
+                    StrokeShape="RoundRectangle 16"
+                    Stroke="Transparent"
+                    Padding="20"
+                    IsVisible="False">
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <Label Text="Your BMI" FontSize="14"
+                           TextColor="{StaticResource TextSecondary}"
+                           HorizontalOptions="Center" />
+                    <Label x:Name="BmiValueLabel"
+                           FontSize="56" FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="{StaticResource Primary}" />
+                    <Label x:Name="BmiCategoryLabel"
+                           FontSize="20" FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="{StaticResource TextPrimary}" />
+                    <Label x:Name="BmiAdviceLabel"
+                           FontSize="14"
+                           HorizontalOptions="Center"
+                           TextColor="{StaticResource TextSecondary}"
+                           HorizontalTextAlignment="Center"
+                           Margin="0,4,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
